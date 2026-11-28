@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Search Comparison</title>
+   
+</head>
+<body>
+  <header class="site-header">
+    <div class="logo">
+      <span class="logo-icon">📖</span>
+      <span>Book Search Comparison</span>
+    </div>
+
+    <nav aria-label="Main navigation">
+      <a href="#search">Discover Books</a>
+      <a href="#favorites">Favorites</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="search">
+      <h1>Discover Your Next Great Read</h1>
+      <p>
+        Explore books from multiple sources,
+        all in one place.
+      </p>
+
+      <form class="search-form" id="search-form">
+        <label for="book-search">Search by book title</label>
+
+        <div class="search-box">
+          <input
+            type="search"
+            id="book-search"
+            name="book"
+            placeholder="Enter a book title..."
+            required
+          />
+          <button type="submit">Search</button>
+        </div>
+      </form>
+
+      <div class="genre-filters">
+        <button type="button" data-genre="fantasy">Fantasy</button>
+        <button type="button" data-genre="mystery">Mystery</button>
+        <button type="button" data-genre="romance">Romance</button>
+        <button type="button" data-genre="history">History</button>
+        <button type="button" data-genre="science_fiction">
+          Science Fiction
+        </button>
+      </div>
+    </section>
+
+    <section class="results-section" aria-labelledby="results-title">
+      <div class="results-header">
+        <h2 id="results-title">Explore Books</h2>
+
+        <select id="sort-books" aria-label="Sort books">
+          <option value="default">Sort by</option>
+          <option value="title-asc">Title: A–Z</option>
+          <option value="title-desc">Title: Z–A</option>
+        </select>
+      </div>
+
+      <div id="book-results" class="book-grid">
+        <!-- JavaScript will render book cards here -->
+      </div>
+    </section>
+
+    <section id="favorites" class="favorites-section">
+      <h2>My Favorites</h2>
+      <div id="favorite-books" class="book-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Book Search Comparison</p>
+  </footer>
+
+  <script type="module" src="/src/js/main.js"></script>
+</body>
+</html>
