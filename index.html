@@ -1,84 +1,67 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Book Search Comparison</title>
-   
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12121C" />
+  <meta name="description" content="Discover books from multiple online libraries, compare information, and save your favorites." />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <title>Book Search Comparison | Discover Your Next Read</title>
 </head>
 <body>
+  <a class="skip-link" href="#search">Skip to search</a>
   <header class="site-header">
-    <div class="logo">
-      <span class="logo-icon">📖</span>
-      <span>Book Search Comparison</span>
-    </div>
-
-    <nav aria-label="Main navigation">
-      <a href="#search">Discover Books</a>
-      <a href="#favorites">Favorites</a>
-    </nav>
+    <div class="logo"><span class="logo-icon" aria-hidden="true">📖</span><span>Book Search Comparison</span></div>
+    <nav aria-label="Main navigation"><a href="#search">Discover Books</a><a href="#favorites">Favorites</a></nav>
   </header>
-
   <main>
-    <section class="hero" id="search">
-      <h1>Discover Your Next Great Read</h1>
-      <p>
-        Explore books from multiple sources,
-        all in one place.
-      </p>
-
+    <section class="hero" id="search" aria-labelledby="hero-title">
+      <h1 id="hero-title">Discover Your Next Great Read</h1>
+      <p>Explore books from multiple sources, all in one place.</p>
       <form class="search-form" id="search-form">
         <label for="book-search">Search by book title</label>
-
         <div class="search-box">
-          <input
-            type="search"
-            id="book-search"
-            name="book"
-            placeholder="Enter a book title..."
-            required
-          />
+          <input type="search" id="book-search" name="book" placeholder="Enter a book title..." required minlength="2" />
           <button type="submit">Search</button>
         </div>
       </form>
-
-      <div class="genre-filters">
-        <button type="button" data-genre="fantasy">Fantasy</button>
-        <button type="button" data-genre="mystery">Mystery</button>
-        <button type="button" data-genre="romance">Romance</button>
-        <button type="button" data-genre="history">History</button>
-        <button type="button" data-genre="science_fiction">
-          Science Fiction
-        </button>
+      <div class="genre-filters" role="group" aria-label="Browse books by genre">
+        <button type="button" data-genre="fantasy" aria-pressed="false">Fantasy</button>
+        <button type="button" data-genre="mystery" aria-pressed="false">Mystery</button>
+        <button type="button" data-genre="romance" aria-pressed="false">Romance</button>
+        <button type="button" data-genre="history" aria-pressed="false">History</button>
+        <button type="button" data-genre="science_fiction" aria-pressed="false">Science Fiction</button>
       </div>
     </section>
-
     <section class="results-section" aria-labelledby="results-title">
       <div class="results-header">
         <h2 id="results-title">Explore Books</h2>
-
-        <select id="sort-books" aria-label="Sort books">
-          <option value="default">Sort by</option>
-          <option value="title-asc">Title: A–Z</option>
-          <option value="title-desc">Title: Z–A</option>
-        </select>
+        <div class="results-controls">
+          <label for="genre-filter">Filter displayed books</label>
+          <select id="genre-filter">
+            <option value="all">All genres</option>
+            <option value="fantasy">Fantasy</option><option value="mystery">Mystery</option>
+            <option value="romance">Romance</option><option value="history">History</option>
+            <option value="science fiction">Science Fiction</option>
+          </select>
+          <label for="sort-books">Sort books</label>
+          <select id="sort-books">
+            <option value="default">Default order</option>
+            <option value="title-asc">Title: A–Z</option>
+            <option value="title-desc">Title: Z–A</option>
+          </select>
+        </div>
       </div>
-
-      <div id="book-results" class="book-grid">
-        <!-- JavaScript will render book cards here -->
-      </div>
+      <p id="search-status" class="search-status" role="status" aria-live="polite"></p>
+      <div id="book-results" class="book-grid"></div>
     </section>
-
-    <section id="favorites" class="favorites-section">
-      <h2>My Favorites</h2>
+    <section class="favorites-section" id="favorites" aria-labelledby="favorites-title">
+      <h2 id="favorites-title">My Favorites</h2>
+      <p class="section-description">Your saved books stay in this browser.</p>
       <div id="favorite-books" class="book-grid"></div>
     </section>
   </main>
-
-  <footer class="site-footer">
-    <p>&copy; 2026 Book Search Comparison</p>
-  </footer>
-
+  <footer class="site-footer"><p>&copy; 2026 Book Search Comparison</p></footer>
   <script type="module" src="/src/js/main.js"></script>
 </body>
 </html>
